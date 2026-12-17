@@ -1,1 +1,49 @@
+name: VfR Ligaspiele direkt von FUSSBALL.DE aktualisieren
+
+on:
+  schedule:
+    - cron: '15 4 * * *'
+    - cron: '15 11 * * *'
+    - cron: '15 17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Spiele direkt von FUSSBALL.DE abrufen
+        run: node scripts/fetch_fussball_de.mjs
+
+      - name: Importdaten pruefen
+        run: |
+          node -e "
+            const fs = require('fs');
+            const data = JSON.parse(fs.readFileSync('spiele-live.json', 'utf8'));
+            if (!Array.isArray(data.games) || data.games.length === 0) {
+              throw new Error('Keine Spiele importiert');
+            }
+            console.log('Importierte Spiele:', data.games.length);
+          "
+
+      - name: Aktualisierung veroeffentlichen
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@https://github.com'
+          git add spiele-live.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Ligaspiele aktualisiert'
+            git pull --rebase origin main
+            git push
+          fi
 
