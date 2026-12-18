@@ -1,9 +1,112 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#075c2b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Trainingsplan"><link rel="manifest" href="manifest.webmanifest?v=1.4.5"><link rel="apple-touch-icon" href="icon-180.png?v=1.4.5"><link rel="icon" href="icon-192.png?v=1.4.5"><link rel="stylesheet" href="styles.css?v=1.4.5"><title>Trainingsplan Fußball</title></head><body>
-<div id="toast" class="toast" aria-live="polite"></div>
-<section id="loginView" class="login-shell"><div class="login-card"><img src="icon-192.png?v=1.4.5" class="login-icon" alt="Trainingsplan Icon"><h1>Trainingsplan</h1><p>Fußball</p><form id="loginForm"><label>E-Mail<input id="loginEmail" type="email" autocomplete="email" required></label><label>Passwort<input id="loginPassword" type="password" autocomplete="current-password" required minlength="6"></label><button class="primary" type="submit">Anmelden</button></form><button id="registerBtn" class="secondary" type="button">Erstzugang mit Einladungscode</button><button id="resetBtn" class="link-btn" type="button">Passwort zurücksetzen</button></div></section>
-<div id="appView" class="app hidden"><header class="app-header"><div class="brand"><img src="icon-192.png?v=1.4.5" alt=""><div><strong id="appTitle">Trainingsplan</strong><small id="roleLabel"></small><small class="app-version" id="appVersion">Version 1.4.5</small></div></div><button id="logoutBtn" class="icon-btn hidden" type="button" title="Abmelden" aria-hidden="true" tabindex="-1">↪</button></header><main><section class="toolbar card"><div id="masterPlanControl" class="hidden"><label>Aktiver Plan<select id="planSelect"></select></label></div><div id="viewerPlanName" class="active-plan-name"></div><div class="segmented"><button id="weekBtn" class="active">Woche</button><button id="dayBtn">Tag</button></div></section><section id="weekView" class="schedule"></section><section id="dayView" class="schedule hidden"></section><section id="gamesView" class="games-screen hidden"></section><section id="whatsappView" class="card hidden"></section><section id="adminView" class="hidden"></section></main><nav class="bottom-nav"><button data-page="schedule" class="active"><span>▦</span>Plan</button><button data-page="games"><span>⚽</span>Spiele</button><button data-page="whatsapp"><span>◉</span>WhatsApp</button><button data-page="admin" id="adminNav" class="hidden"><span>⚙</span>Verwalten</button></nav></div>
-<dialog id="registerDialog"><form id="registerForm"><h2>Erstzugang einrichten</h2><label>Einladungscode<input id="registerCode" required maxlength="12" autocomplete="one-time-code"></label><label>E-Mail<input id="registerEmail" type="email" required autocomplete="email"></label><label>Eigenes Passwort<input id="registerPassword" type="password" required minlength="6" autocomplete="new-password"></label><div class="dialog-actions"><button type="button" data-close class="secondary">Abbrechen</button><button type="submit" class="primary">Konto einrichten</button></div></form></dialog>
-<dialog id="editDialog"><form id="editForm"><h2 id="editTitle">Training bearbeiten</h2><input id="sessionId" type="hidden"><label>Wochentag<select id="weekdayInput" required></select></label><label>Team<select id="teamInput" required></select></label><div class="two-col"><label>Von<input id="startInput" type="time" required></label><label>Bis<input id="endInput" type="time" required></label></div><label>Platz<select id="pitchInput" required></select></label><label>Seite<select id="sideInput" required></select></label><label>Kabine<select id="cabinInput" required></select></label><div class="dialog-actions"><button id="cancelSessionBtn" type="button" class="cancel-once hidden">Einmalig absagen</button><button id="deleteSessionBtn" type="button" class="danger">Löschen</button><button type="button" data-close class="secondary">Abbrechen</button><button type="submit" class="primary">Speichern</button></div></form></dialog>
-<dialog id="masterDataDialog"><form id="masterDataForm"><h2 id="masterDataTitle">Eintrag</h2><input id="masterDataCollection" type="hidden"><input id="masterDataId" type="hidden"><label>Name<input id="masterDataName" required maxlength="60"></label><label id="shortNameWrap">Kurzname<input id="masterDataShortName" maxlength="15"></label><label id="colorWrap">Farbe<input id="masterDataColor" type="color" value="#16853f"></label><label class="check"><input id="masterDataActive" type="checkbox" checked> Aktiv</label><div class="dialog-actions"><button type="button" data-close class="secondary">Abbrechen</button><button type="submit" class="primary">Speichern</button></div></form></dialog>
-<dialog id="inviteDialog"><form id="inviteForm"><h2>Benutzer einladen</h2><label>Name<input id="inviteName" required maxlength="60"></label><label>E-Mail<input id="inviteEmail" type="email" required></label><p>Nach dem Speichern erhältst du einen Einladungscode zum Weitergeben.</p><div class="dialog-actions"><button type="button" data-close class="secondary">Abbrechen</button><button type="submit" class="primary">Einladung erstellen</button></div></form></dialog>
-<dialog id="scheduleDialog"><form id="scheduleForm"><h2>Automatischen Planwechsel einstellen</h2><input id="scheduleId" type="hidden"><label>Datum<input id="scheduleDate" type="date" required></label><label>Uhrzeit (Europe/Berlin)<input id="scheduleTime" type="time" required></label><label>Trainingsplan<select id="schedulePlan" required></select></label><div class="dialog-actions"><button type="button" data-close class="secondary">Abbrechen</button><button type="submit" class="primary">Speichern</button></div></form></dialog><dialog id="syncDialog"><form id="syncForm"><h2 id="syncTitle">In andere Pläne übernehmen</h2><p id="syncIntro" class="small-note"></p><div id="syncResults" class="sync-results"></div><div class="dialog-actions"><button type="button" id="syncSkip" class="secondary">Nur in diesem Plan</button><button type="submit" id="syncApply" class="primary">Auswahl übernehmen</button></div></form></dialog><script src="config.js?v=1.4.5"></script><script type="module" src="app.js?v=1.4.5"></script><script type="module" src="testspiele.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>VfR Spielplaner · Testspiele &amp; Platzbelegung</title>
+  
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#08613c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VfR Spiele">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="row" style="justify-content: space-between; align-items: center; padding: 1rem;">
+    <div class="row" style="align-items: center; gap: 0.75rem;">
+      <img src="./icon-192.png" alt="VfR" width="44" height="44" style="border-radius: 10px;">
+      <div>
+        <h1 style="margin: 0; font-size: 1.25rem;">VfR Spielplaner</h1>
+        <small id="syncBadge">Lade Spielpläne ...</small>
+      </div>
+    </div>
+    <div class="row">
+      <button id="refreshBtn" type="button" title="FUSSBALL.DE neu laden">↻</button>
+      <button id="logoutBtn" type="button" hidden>Abmelden</button>
+    </div>
+  </header>
+
+  <div id="notice" role="status" aria-live="polite" style="padding: 0 1rem; font-weight: bold;"></div>
+
+  <!-- Login mit bestehenden Trainingsplaner-Daten -->
+  <main id="login" style="max-width: 420px; margin: 1.5rem auto; padding: 0 1rem;">
+    <section class="card">
+      <h2>Trainer-Login</h2>
+      <p>Melde dich mit deinen gewohnten Zugangsdaten aus dem VfR Trainingsplaner an.</p>
+      <form id="loginForm">
+        <label>E-Mail
+          <input name="email" type="email" required autocomplete="email">
+        </label>
+        <label>Passwort
+          <input name="password" type="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" style="width: 100%;">Anmelden</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Haupt-App -->
+  <main id="app" hidden style="padding: 0 1rem 2rem; max-width: 900px; margin: 0 auto;">
+    <nav class="row" style="gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+      <button type="button" data-tab="dashboard" class="active">Dashboard</button>
+      <button type="button" data-tab="calendar">Kalender</button>
+      <button type="button" data-tab="games">Spiele</button>
+      <button type="button" data-tab="admin">Verwaltung</button>
+    </nav>
+
+    <section id="view"></section>
+  </main>
+
+  <dialog id="dialog">
+    <form id="gameForm">
+      <h2>Testspiel</h2>
+      <input type="hidden" name="id">
+      
+      <label>Datum
+        <input name="date" type="date" required>
+      </label>
+      
+      <label>Mannschaft
+        <select name="team" required></select>
+      </label>
+      
+      <label>Gegner
+        <input name="opponent" type="text" required maxlength="100" placeholder="Verein / Mannschaft">
+      </label>
+
+      <label>Trainer / Ansprechpartner (aus deinem Zugang)
+        <input name="creatorName" type="text" required readonly style="background:#f3f4f6;color:#4b5563;">
+      </label>
+      
+      <label>Spielort
+        <select name="place" required>
+          <option value="" disabled selected>-- Bitte Spielort wählen --</option>
+          <option value="kunstrasen">Kunstrasen</option>
+          <option value="rasen">Rasen</option>
+          <option value="extern">Extern</option>
+        </select>
+      </label>
+      
+      <div id="gameExtra"></div>
+      
+      <label>Offizieller Schiedsrichter?
+        <select name="referee" required>
+          <option value="" disabled selected>-- Bitte wählen --</option>
+          <option value="yes">Ja</option>
+          <option value="no">Nein</option>
+        </select>
+      </label>
+      
+      <div class="row" style="gap: 0.5rem; justify-content: flex-end; margin-top: 1rem;">
+        <button type="button" id="cancel">Abbrechen</button>
+        <button type="submit">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
