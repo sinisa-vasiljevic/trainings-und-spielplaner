@@ -1,6 +1,6 @@
 {
   "schema": 5,
-  "updatedAt": "2026-12-21T20:28:35.859739+00:00",
+  "updatedAt": "2026-12-22T02:24:59.441088+00:00",
   "source": "FUSSBALL.DE",
   "counts": {
     "sgv": 10,
@@ -1283,7 +1283,8 @@
       "source": "FUSSBALL.DE",
       "status": "angesetzt",
       "gameNo": "351900047",
-      "competitionType": "ME"
+      "competitionType": "ME",
+      "retainedFromPreviousRun": true
     },
     {
       "id": "fd-c59d99b3e3dcc8e162d1",
@@ -1444,7 +1445,8 @@
       "source": "FUSSBALL.DE",
       "status": "angesetzt",
       "gameNo": "351900052",
-      "competitionType": "ME"
+      "competitionType": "ME",
+      "retainedFromPreviousRun": true
     },
     {
       "id": "fd-b3375a4939a7cb1cfe4d",
@@ -1559,7 +1561,8 @@
       "source": "FUSSBALL.DE",
       "status": "angesetzt",
       "gameNo": "351900057",
-      "competitionType": "ME"
+      "competitionType": "ME",
+      "retainedFromPreviousRun": true
     },
     {
       "id": "fd-8d9d7fb900a8cc913a76",
@@ -1651,7 +1654,8 @@
       "source": "FUSSBALL.DE",
       "status": "angesetzt",
       "gameNo": "351900065",
-      "competitionType": "ME"
+      "competitionType": "ME",
+      "retainedFromPreviousRun": true
     },
     {
       "id": "fd-287996feb9449ba76098",
@@ -1682,9 +1686,12 @@
     "vh: Detail-Link für 1 von 7 Heimspielen gefunden",
     "u19: Detail-Link für 3 von 6 Heimspielen gefunden",
     "u17: Detail-Link für 2 von 5 Heimspielen gefunden",
-    "u16: Detail-Link für 0 von 2 Heimspielen gefunden",
     "u14: Detail-Link für 2 von 3 Heimspielen gefunden",
     "u12: Detail-Link für 0 von 2 Heimspielen gefunden",
+    "Altbestand beibehalten: u16 2027-03-21 10:30 TSG Öhringen - VfR Heilbronn 96/18 II",
+    "Altbestand beibehalten: u16 2027-04-04 10:30 VfR Heilbronn 96/18 II - Spfr Neckarwestheim",
+    "Altbestand beibehalten: u16 2027-04-11 10:30 SV Heilbronn am Leinbach I - VfR Heilbronn 96/18 II",
+    "Altbestand beibehalten: u16 2027-04-18 10:30 VfR Heilbronn 96/18 II - SpVgg Satteldorf",
     "Keine Platzinformation für 19 Heimspiele: u17 2027-01-17 13:00, u14 2027-01-23 15:30, vh 2027-02-05 19:30, u12 2027-02-06 10:00, u19 2027-02-06 15:30, vh 2027-02-27 15:30, u12 2027-03-07 10:00, vh 2027-03-14 15:00, u19 2027-03-14 16:00, u17 2027-03-21 11:00"
   ]
 }
