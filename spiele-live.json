@@ -1,6 +1,6 @@
 {
   "schema": 5,
-  "updatedAt": "2026-12-23T10:45:10.547304+00:00",
+  "updatedAt": "2026-12-23T18:08:54.186762+00:00",
   "source": "FUSSBALL.DE",
   "counts": {
     "sgv": 10,
@@ -10,7 +10,7 @@
     "u16": 8,
     "u15": 11,
     "u14": 10,
-    "u13": 4,
+    "u13": 6,
     "u12": 2,
     "u11": 0
   },
@@ -596,6 +596,29 @@
       "competitionType": "FS"
     },
     {
+      "id": "fd-aa5e6a477e4ffd56b4fb",
+      "teamId": "u13",
+      "externalTeamId": "02B1JNESM0000000VS5489B2VS0NK514",
+      "club": "vfr",
+      "label": "U13",
+      "date": "2027-02-20",
+      "time": "11:00",
+      "homeTeam": "SGV Heilbronn-Freiberg Fußball I",
+      "awayTeam": "VfR Heilbronn 96/18 I",
+      "locationType": "away",
+      "opponent": "SGV Heilbronn-Freiberg Fußball I",
+      "venue": "SGV Heilbronn-Freiberg Fußball I",
+      "pitch": "",
+      "surface": "unbekannt",
+      "venueDetail": "",
+      "detailUrl": "https://www.fussball.de/spiel/sgv-heilbronn-freiberg-fussball-i-vfr-heilbronn-96-18-i/-/spiel/0333GEVVTC000000VS5489BUVVI69V28",
+      "detailStatus": "nicht_erforderlich",
+      "source": "FUSSBALL.DE",
+      "status": "angesetzt",
+      "gameNo": "550035091",
+      "competitionType": "FS"
+    },
+    {
       "id": "fd-4de37feebb317fd9362a",
       "teamId": "u15",
       "externalTeamId": "02B1JLKKD4000000VS5489B2VS0NK514",
@@ -961,6 +984,29 @@
       "source": "FUSSBALL.DE",
       "status": "angesetzt",
       "gameNo": "520059018",
+      "competitionType": "FS"
+    },
+    {
+      "id": "fd-ede68d4ac021ef412dd3",
+      "teamId": "u13",
+      "externalTeamId": "02B1JNESM0000000VS5489B2VS0NK514",
+      "club": "vfr",
+      "label": "U13",
+      "date": "2027-03-06",
+      "time": "11:00",
+      "homeTeam": "TSV Amicitia Viernheim",
+      "awayTeam": "VfR Heilbronn 96/18 I",
+      "locationType": "away",
+      "opponent": "TSV Amicitia Viernheim",
+      "venue": "TSV Amicitia Viernheim",
+      "pitch": "",
+      "surface": "unbekannt",
+      "venueDetail": "",
+      "detailUrl": "https://www.fussball.de/spiel/tsv-amicitia-viernheim-vfr-heilbronn-96-18-i/-/spiel/0333HMG4MK000000VS5489BUVVI69V28",
+      "detailStatus": "nicht_erforderlich",
+      "source": "FUSSBALL.DE",
+      "status": "angesetzt",
+      "gameNo": "520020149",
       "competitionType": "FS"
     },
     {
