@@ -16,10 +16,12 @@ function summer(date){const d=new Date(date+'T12:00:00'),y=d.getFullYear(),lastS
 function slots(date,settings=state.settings){return settings?.daySlots?.[date]||settings?.[summer(date)?'summer':'winter']||defaults[summer(date)?'summer':'winter']}
 function duration(team){return ({u19:105,u17:95,u16:95,u15:85,u14:85,u13:75,u12:65,u11:65})[team]||120}
 function officialWindow(o){const ko=m(o.time),end=ko+duration(o.teamId);return [ko-60,end]}
+function isVfRHerrenHome(o){return o.locationType==='home'&&o.status!=='abgesetzt'&&o.club==='vfr'&&(o.teamId==='herren'||String(o.label||'').toLowerCase()==='herren');}
 function conflict(g,others,official){if(g.place==='extern')return null;
  for(const x of others){if(x.id===g.id||x.status==='rejected'||x.place!==g.place)continue;if(m(g.start)<m(x.end)&&m(x.start)<m(g.end))return `Slot bereits reserviert: ${x.teamId} ${x.start}–${x.end}`}
  for(const o of official){if(o.date!==g.date||o.locationType!=='home'||o.status==='abgesetzt')continue;
   if(o.club==='sgv'||o.teamId==='sgv')return 'SGV-Herrenspiel: Das Vereinsgelände ist ganztägig gesperrt.';
+  if(isVfRHerrenHome(o)){const [begin,end]=officialWindow(o),kick=m(g.kickoff);if((kick>=begin&&kick<end)||(m(g.start)<m(o.time)&&m(g.end)>begin)||(m(g.start)<end-10&&m(g.end)>=m(o.time)))return 'VfR-Herren-Heimspiel: Beide Plätze während der geschützten Spielzeit gesperrt.';continue;}
   const surface=String(o.surface||o.pitch||'').toLowerCase();if(surface==='unbekannt'||(!surface.includes('rasen')&&!surface.includes('kunstrasen')))return 'Platz des Ligaspiels unbekannt: vorsorglich gesperrt.';
   if((g.place==='kunstrasen')!==surface.includes('kunstrasen'))continue;
   const [begin,end]=officialWindow(o),kick=m(g.kickoff);
@@ -49,12 +51,13 @@ function slotOccupancy(proposed,dayGames,dayOfficial){
  const official=dayOfficial.find(g=>{
   if(g.locationType!=='home'||g.status==='abgesetzt')return false;
   if(g.club==='sgv'||g.teamId==='sgv')return true;
+  if(isVfRHerrenHome(g)){const begin=m(g.time)-60,end=m(g.time)+duration(g.teamId);return (kick>=begin&&kick<end)||(slotStart<m(g.time)&&slotEnd>begin)||(slotStart<end-10&&slotEnd>=m(g.time));}
   const surface=String(g.surface||g.pitch||'').toLowerCase();
   if(surface!=='unbekannt'&&(surface.includes('rasen')||surface.includes('kunstrasen'))){if((proposed.place==='kunstrasen')!==surface.includes('kunstrasen'))return false}
   const begin=m(g.time)-60,end=m(g.time)+duration(g.teamId);
   return (kick<end&&kick>=begin)||(slotStart<m(g.time)&&slotEnd>begin)||(slotStart<end-10&&slotEnd>m(g.time));
  });
- if(official){if(isSGVHome(official))return `Vereinsgelände ganztägig gesperrt · SGV-Herren · Heimspiel · Anstoß ${official.time} Uhr${official.opponent?' · Gegner: '+official.opponent:''}`;return `Belegt durch ${officialTeamLabel(official)} · ${importedKind(official)} · Anstoß ${official.time} Uhr${official.opponent?' · Gegner: '+official.opponent:''}`;}
+ if(official){if(isSGVHome(official))return `Vereinsgelände ganztägig gesperrt · SGV-Herren · Heimspiel · Anstoß ${official.time} Uhr${official.opponent?' · Gegner: '+official.opponent:''}`;if(isVfRHerrenHome(official))return `Beide Plätze gesperrt · VfR-Herren · Heimspiel · Anstoß ${official.time} Uhr${official.opponent?' · Gegner: '+official.opponent:''}`;return `Belegt durch ${officialTeamLabel(official)} · ${importedKind(official)} · Anstoß ${official.time} Uhr${official.opponent?' · Gegner: '+official.opponent:''}`;}
  return '';
 }
   const lockKey=(date,place,start,end)=>[date,place,start,end].join('|');
