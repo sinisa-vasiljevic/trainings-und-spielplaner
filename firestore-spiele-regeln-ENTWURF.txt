@@ -1,0 +1,5 @@
+// NUR ENTWURF. NICHT in Firebase veroeffentlichen.
+// Die bestehende Trainingsplaner-Registrierung darf nicht ueberschrieben werden.
+// Fuer produktive Freigabe fehlt noch die serverseitige Feld-/Konfliktvalidierung.
+// Benutzern erlaubte Transaktionen auf spielplaner_test_days sind ohne robuste
+// Firestore Rules oder vertrauenswuerdiges Backend nicht gegen Manipulation sicher.

@@ -1,0 +1,12 @@
+Trainingsplaner 1.4.6: integrierter Spielebereich - NICHT PRODUKTIONSREIF
+
+Das Paket enthaelt app.js, config.js, index.html, styles.css, sw.js, spiele.js, version.json, spiele-live.json und einen Firestore-Regelhinweis.
+Die bestehende Anmeldung, Trainingsplanung und Benutzerverwaltung wurden im Quellcode beibehalten.
+Der bisherige Reiter Spiele wird durch Dashboard, Kalender, Testspielantrag und Statusverwaltung erweitert.
+Die Spieldaten werden weiterhin von der vorhandenen Heimspielplaner-Pages-Adresse geladen.
+
+NICHT im produktiven Repository einsetzen. Die Firestore-Regeln sind absichtlich nicht zur Freigabe beigefuegt: Sichere Schreibrechte fuer Trainer und serverseitige Konfliktvalidierung fehlen.
+Der Spielebereich kann deshalb in der Testumgebung wegen fehlender Schreibrechte keine Testspiele speichern.
+Die Datei spiele-live.json ist ein Snapshot, keine automatisch laufende Synchronisation.
+Ein echter Firebase-, Mehrbenutzer- oder iPhone-Test wurde nicht durchgefuehrt.
+Vorhandene Icons und Manifest des Trainingsplaners im Testrepository beibehalten.
