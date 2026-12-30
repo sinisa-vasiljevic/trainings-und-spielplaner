@@ -155,7 +155,7 @@ window.addEventListener('focus',()=>{refreshEffectivePlan();checkAppUpdate()});
 window.addEventListener('online',refreshEffectivePlan);
 
 // Versionspruefung ausschliesslich beim Start und bei Rueckkehr in den Vordergrund.
-const RUNNING_VERSION=window.APP_VERSION||'1.4.27';
+const RUNNING_VERSION=window.APP_VERSION||'1.4.28';
 let updateCheck=null,updateReloading=false;
 async function checkAppUpdate(){
  if(updateCheck||updateReloading||!navigator.onLine)return updateCheck;

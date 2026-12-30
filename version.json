@@ -1,6 +1,6 @@
 {
   "app": "Trainingsplaner",
-  "version": "1.4.27",
+  "version": "1.4.28",
   "buildDate": "2026-12-30",
-  "source": "1.4.26 + abgesicherter Formularaufruf und fehlertolerante Mannschaftsvorauswahl"
+  "source": "1.4.27 + fehlende selectableTeams-Funktion ergänzt"
 }
