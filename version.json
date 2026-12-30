@@ -1,6 +1,6 @@
 {
   "app": "Trainingsplaner",
-  "version": "1.4.25",
+  "version": "1.4.26",
   "buildDate": "2026-12-30",
-  "source": "Trainingsplaner 1.4.24 + zentrale Spiele-Benachrichtigung"
+  "source": "1.4.25 + Mannschaftsauswahl fuer Benutzer mit festen VfR-Teams und gespeicherter Auswahl"
 }
