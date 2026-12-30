@@ -150,7 +150,7 @@ window.addEventListener('focus',()=>{refreshEffectivePlan();checkAppUpdate()});
 window.addEventListener('online',refreshEffectivePlan);
 
 // Versionspruefung ausschliesslich beim Start und bei Rueckkehr in den Vordergrund.
-const RUNNING_VERSION=window.APP_VERSION||'1.4.6';
+const RUNNING_VERSION=window.APP_VERSION||'1.4.8';
 let updateCheck=null,updateReloading=false;
 async function checkAppUpdate(){
  if(updateCheck||updateReloading||!navigator.onLine)return updateCheck;
@@ -166,7 +166,7 @@ async function checkAppUpdate(){
     if(reg){await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});}
    }
    // Neuladen nur bei neuer Version; die URL ist identisch, kein Reload-Loop.
-   window.location.reload();
+   if(confirm('Neue Trainingsplaner-Version '+data.version+' verfügbar. Jetzt aktualisieren?')) window.location.reload(); else updateReloading=false;
   }catch(e){console.info('Versionspruefung nicht verfuegbar:',e)}
  })().finally(()=>{updateCheck=null});
  return updateCheck;
