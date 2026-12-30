@@ -1,6 +1,6 @@
 {
   "app": "Trainingsplaner",
-  "version": "1.4.28",
+  "version": "1.4.29",
   "buildDate": "2026-12-30",
-  "source": "1.4.27 + fehlende selectableTeams-Funktion ergänzt"
+  "source": "1.4.28 + feste eindeutige Mannschaftsauswahl; Firestore-Regeln separat"
 }
