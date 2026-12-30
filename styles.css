@@ -104,7 +104,7 @@
 .sp-pitch .sp-slot-row{cursor:pointer}
 .sp-pitch .sp-slot-row:focus-visible{outline:3px solid #e5b000;outline-offset:2px}
 
-/* 1.4.30: active bottom tab and shared new-request badge */
+/* 1.4.31: active bottom tab and shared new-request badge */
 .bottom-nav{gap:4px;padding-left:5px;padding-right:5px}
 .bottom-nav button{position:relative;border-radius:13px 13px 0 0;transition:background-color .15s,color .15s;min-width:0}
 .bottom-nav button.active{background:#075c2b!important;color:#fff!important;box-shadow:inset 0 3px 0 #44c777;font-weight:950}
