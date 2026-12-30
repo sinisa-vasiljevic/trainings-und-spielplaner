@@ -1,6 +1,6 @@
 {
   "app": "Trainingsplaner",
-  "version": "1.4.26",
+  "version": "1.4.27",
   "buildDate": "2026-12-30",
-  "source": "1.4.25 + Mannschaftsauswahl fuer Benutzer mit festen VfR-Teams und gespeicherter Auswahl"
+  "source": "1.4.26 + abgesicherter Formularaufruf und fehlertolerante Mannschaftsvorauswahl"
 }
