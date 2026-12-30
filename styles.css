@@ -51,3 +51,13 @@
 .sp-status-approved .game-meta strong,.sp-status-approved.sp-game strong{color:#1455a0}
 .sp-status-dfbnet .game-meta strong,.sp-status-dfbnet.sp-game strong{color:#075c2b}
 .sp-status-rejected .game-meta strong,.sp-status-rejected.sp-game strong{color:#a92020}
+
+/* 1.4.10: Spielort und Testspielstatus getrennt */
+.sp-game.sp-status-requested{border-left:7px solid #e89b19!important;background:#fff8e9!important}
+.sp-game.sp-status-approved{border-left:7px solid #16853f!important;background:#eaf7ee!important}
+.sp-game.sp-status-rejected{border-left:7px solid #d63838!important;background:#fff0f0!important}
+.sp-game.sp-status-dfbnet{border-left:7px solid #16853f!important;background:#fff!important}
+.sp-game.sp-status-approved strong,.sp-game.sp-status-dfbnet strong{color:#075c2b!important}
+.game-card.away-game{border-left-color:#1688e8!important}
+.game-card.home-game{border-left-color:#16853f!important}
+.game-card.relocated-game{border-left-color:#8a52bb!important}
