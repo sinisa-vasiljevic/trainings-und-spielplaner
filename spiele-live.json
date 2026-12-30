@@ -1,23 +1,23 @@
 {
   "schema": 5,
-  "updatedAt": "2026-12-30T09:47:25.652784+00:00",
+  "updatedAt": "2026-12-30T23:58:26.451767+00:00",
   "source": "FUSSBALL.DE",
   "counts": {
     "sgv": 10,
     "vh": 10,
     "u19": 10,
     "u17": 9,
-    "u16": 8,
-    "u15": 11,
+    "u16": 11,
+    "u15": 12,
     "u14": 10,
     "u13": 7,
     "u12": 2,
     "u11": 0
   },
   "detailCounts": {
-    "homeGames": 36,
+    "homeGames": 37,
     "homeGamesWithPitch": 17,
-    "homeGamesWithoutPitch": 19
+    "homeGamesWithoutPitch": 20
   },
   "games": [
     {
@@ -248,6 +248,29 @@
       "source": "FUSSBALL.DE",
       "status": "angesetzt",
       "gameNo": "550031073",
+      "competitionType": "FS"
+    },
+    {
+      "id": "fd-f8078038ecdecd214cd7",
+      "teamId": "u16",
+      "externalTeamId": "02IGCLELL8000000VS5489B1VUG7QVAU",
+      "club": "vfr",
+      "label": "U16",
+      "date": "2027-01-24",
+      "time": "14:00",
+      "homeTeam": "TSG Heilbronn",
+      "awayTeam": "VfR Heilbronn 96/18 II",
+      "locationType": "away",
+      "opponent": "TSG Heilbronn",
+      "venue": "TSG Heilbronn",
+      "pitch": "",
+      "surface": "unbekannt",
+      "venueDetail": "",
+      "detailUrl": "",
+      "detailStatus": "nicht_erforderlich",
+      "source": "FUSSBALL.DE",
+      "status": "angesetzt",
+      "gameNo": "550021112",
       "competitionType": "FS"
     },
     {
@@ -504,6 +527,29 @@
       "competitionType": "FS"
     },
     {
+      "id": "fd-faa1171fda58a0cfdb3b",
+      "teamId": "u16",
+      "externalTeamId": "02IGCLELL8000000VS5489B1VUG7QVAU",
+      "club": "vfr",
+      "label": "U16",
+      "date": "2027-02-06",
+      "time": "19:30",
+      "homeTeam": "VfB Eppingen 2",
+      "awayTeam": "VfR Heilbronn 96/18 II",
+      "locationType": "away",
+      "opponent": "VfB Eppingen 2",
+      "venue": "VfB Eppingen 2",
+      "pitch": "",
+      "surface": "unbekannt",
+      "venueDetail": "",
+      "detailUrl": "https://www.fussball.de/spiel/vfb-eppingen-2-vfr-heilbronn-96-18-ii/-/spiel/0335OSO88C000000VS5489BTVUE3G84H",
+      "detailStatus": "nicht_erforderlich",
+      "source": "FUSSBALL.DE",
+      "status": "angesetzt",
+      "gameNo": "520010217",
+      "competitionType": "FS"
+    },
+    {
       "id": "fd-d1abb1bae269c7e6d6f5",
       "teamId": "u13",
       "externalTeamId": "02B1JNESM0000000VS5489B2VS0NK514",
@@ -616,6 +662,29 @@
       "source": "FUSSBALL.DE",
       "status": "angesetzt",
       "gameNo": "550034646",
+      "competitionType": "FS"
+    },
+    {
+      "id": "fd-e382b2d84eadefb48dd5",
+      "teamId": "u15",
+      "externalTeamId": "02B1JLKKD4000000VS5489B2VS0NK514",
+      "club": "vfr",
+      "label": "U15",
+      "date": "2027-02-20",
+      "time": "10:30",
+      "homeTeam": "VFB Eppingen",
+      "awayTeam": "VfR Heilbronn 96/18 I",
+      "locationType": "away",
+      "opponent": "VFB Eppingen",
+      "venue": "VFB Eppingen",
+      "pitch": "",
+      "surface": "unbekannt",
+      "venueDetail": "",
+      "detailUrl": "https://www.fussball.de/spiel/vfb-eppingen-vfr-heilbronn-96-18-i/-/spiel/0335OV9704000000VS5489BTVUE3G84H",
+      "detailStatus": "nicht_erforderlich",
+      "source": "FUSSBALL.DE",
+      "status": "angesetzt",
+      "gameNo": "520016212",
       "competitionType": "FS"
     },
     {
@@ -823,6 +892,29 @@
       "source": "FUSSBALL.DE",
       "status": "angesetzt",
       "gameNo": "550006413",
+      "competitionType": "FS"
+    },
+    {
+      "id": "fd-6e1f7410d5094bf4c9e6",
+      "teamId": "u16",
+      "externalTeamId": "02IGCLELL8000000VS5489B1VUG7QVAU",
+      "club": "vfr",
+      "label": "U16",
+      "date": "2027-02-21",
+      "time": "17:00",
+      "homeTeam": "VfR Heilbronn 96/18 II",
+      "awayTeam": "SGM Union Heilbronn / TSN 1969 I",
+      "locationType": "home",
+      "opponent": "SGM Union Heilbronn / TSN 1969 I",
+      "venue": "Frankenstadion",
+      "pitch": "",
+      "surface": "unbekannt",
+      "venueDetail": "",
+      "detailUrl": "",
+      "detailStatus": "link_fehlt",
+      "source": "FUSSBALL.DE",
+      "status": "angesetzt",
+      "gameNo": "550023852",
       "competitionType": "FS"
     },
     {
@@ -1122,7 +1214,8 @@
       "source": "FUSSBALL.DE",
       "status": "angesetzt",
       "gameNo": "952000044",
-      "competitionType": "PO"
+      "competitionType": "PO",
+      "retainedFromPreviousRun": true
     },
     {
       "id": "fd-c5accd48cf2936c8f198",
@@ -1214,7 +1307,8 @@
       "source": "FUSSBALL.DE",
       "status": "angesetzt",
       "gameNo": "390013084",
-      "competitionType": "ME"
+      "competitionType": "ME",
+      "retainedFromPreviousRun": true
     },
     {
       "id": "fd-a5c2d662f13daca79c9c",
@@ -1237,7 +1331,8 @@
       "source": "FUSSBALL.DE",
       "status": "angesetzt",
       "gameNo": "550023636",
-      "competitionType": "FS"
+      "competitionType": "FS",
+      "retainedFromPreviousRun": true
     },
     {
       "id": "fd-9534fc1b3ce08cf6c3b4",
@@ -1802,13 +1897,17 @@
     "vh: Detail-Link für 1 von 7 Heimspielen gefunden",
     "u19: Detail-Link für 3 von 6 Heimspielen gefunden",
     "u17: Detail-Link für 2 von 5 Heimspielen gefunden",
+    "u16: Detail-Link für 0 von 1 Heimspielen gefunden",
     "u14: Detail-Link für 2 von 3 Heimspielen gefunden",
     "u12: Detail-Link für 0 von 2 Heimspielen gefunden",
+    "Altbestand beibehalten: u16 2027-03-07 10:30 SGM Hausen Unteres Zabergäu I - VfR Heilbronn 96/18 II",
+    "Altbestand beibehalten: u15 2027-03-13 15:00 VfR Heilbronn 96/18 - SC Pfullendorf",
+    "Altbestand beibehalten: u16 2027-03-14 11:00 TSG Hofherrnweiler-Unterromb. I - VfR Heilbronn 96/18 II",
     "Altbestand beibehalten: u15 2027-03-20 12:00 Karlsruher SC - VfR Heilbronn 96/18",
     "Altbestand beibehalten: u16 2027-03-21 10:30 TSG Öhringen - VfR Heilbronn 96/18 II",
     "Altbestand beibehalten: u16 2027-04-04 10:30 VfR Heilbronn 96/18 II - Spfr Neckarwestheim",
     "Altbestand beibehalten: u16 2027-04-11 10:30 SV Heilbronn am Leinbach I - VfR Heilbronn 96/18 II",
     "Altbestand beibehalten: u16 2027-04-18 10:30 VfR Heilbronn 96/18 II - SpVgg Satteldorf",
-    "Keine Platzinformation für 19 Heimspiele: u17 2027-01-17 13:00, u14 2027-01-23 15:30, vh 2027-02-05 19:30, u12 2027-02-06 10:00, u19 2027-02-06 15:30, vh 2027-02-27 15:30, u12 2027-03-07 10:00, vh 2027-03-14 15:00, u19 2027-03-14 16:00, u17 2027-03-21 11:00"
+    "Keine Platzinformation für 20 Heimspiele: u17 2027-01-17 13:00, u14 2027-01-23 15:30, vh 2027-02-05 19:30, u12 2027-02-06 10:00, u19 2027-02-06 15:30, u16 2027-02-21 17:00, vh 2027-02-27 15:30, u12 2027-03-07 10:00, vh 2027-03-14 15:00, u19 2027-03-14 16:00"
   ]
 }
