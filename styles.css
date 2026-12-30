@@ -65,12 +65,12 @@
 /* 1.4.11: primary test-game action, about 25 percent larger */
 #sp-new{display:block;width:100%;min-height:62px;padding:15px 18px;font-size:1.18rem;line-height:1.3;font-weight:850;background:#075c2b;color:#fff;border-radius:13px;margin:14px 0 18px;box-shadow:0 3px 10px #075c2b25}
 
-/* 1.4.20: Monatskalender mit Slots */
+/* 1.4.21: Monatskalender mit Slots */
 .sp-calendar{gap:4px;padding:5px}.sp-calendar .sp-cal-day{min-height:170px;padding:5px 2px;background:#fff;color:#16231b;border:1px solid #dce5df;display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;border-radius:9px}.sp-calendar .sp-cal-day>strong{padding-left:4px;font-size:1rem}.sp-calendar .sp-cal-day.selected{outline:3px solid #eab308;background:#fff;color:#16231b}.sp-cal-lines{display:flex;flex-direction:column;gap:3px}.sp-cal-slot{display:block;border-radius:4px;padding:3px 2px;font-size:9px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:750}.sp-cal-free{background:#dff5e5;color:#075c2b}.sp-cal-requested{background:#ffbd65;color:#613500}.sp-cal-approved{background:#087637;color:#fff}.sp-cal-official{background:#e44949;color:#fff}.sp-cal-locked{background:#000;color:#fff}.sp-slot-row{display:flex;align-items:stretch;gap:5px;padding:5px;border-radius:10px;margin:6px 0}.sp-slot-row .sp-slot-select{flex:1;min-width:0;margin:0;background:transparent;text-align:left}.sp-slot-row>button:not(.sp-slot-select){font-size:.78rem;padding:6px;background:#fff;color:#111}.sp-slot-row.sp-cal-locked .sp-slot-select,.sp-slot-row.sp-cal-official .sp-slot-select,.sp-slot-row.sp-cal-approved .sp-slot-select{color:#fff}.sp-slot-row.sp-cal-requested .sp-slot-select{color:#613500}.sp-slot-row .sp-slot-select:disabled{opacity:1;cursor:default}@media(max-width:480px){.sp-calendar .sp-cal-day{min-height:158px}.sp-cal-slot{font-size:8px}}
 
 #sp-whatsapp-dialog .sp-wa-box{padding:18px;display:grid;gap:12px}#sp-whatsapp-dialog .sp-wa-box h2{margin:0}#sp-whatsapp-settings{background:white;border-radius:12px;padding:12px;display:grid;gap:8px}#sp-whatsapp-settings textarea{min-height:110px}
 
-/* 1.4.20: fix iPhone slot action layout, override generic .sp-pitch button width */
+/* 1.4.21: fix iPhone slot action layout, override generic .sp-pitch button width */
 .sp-pitch .sp-slot-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 12px;min-height:76px;overflow:hidden}
 .sp-pitch .sp-slot-row .sp-slot-select{width:100%;min-width:0;max-width:100%;margin:0;padding:4px 0;display:block;text-align:left;overflow-wrap:normal;word-break:normal;white-space:normal;font-size:1rem;line-height:1.35;font-weight:850}
 .sp-pitch .sp-slot-row .sp-slot-select small{display:block;overflow-wrap:break-word;word-break:normal;line-height:1.3;font-size:.82rem;margin-top:4px}
@@ -79,21 +79,21 @@
 .sp-pitch .sp-slot-row.sp-cal-locked>button:not(.sp-slot-select){background:#fff;color:#111}
 @media(max-width:380px){.sp-pitch .sp-slot-row{padding:8px;gap:6px}.sp-pitch .sp-slot-row>button:not(.sp-slot-select){min-width:72px;padding:6px;font-size:.75rem}}
 
-/* 1.4.20: today and slot jump */
+/* 1.4.21: today and slot jump */
 .sp-calendar .sp-cal-day.today{box-shadow:inset 0 0 0 3px #159a58;background:#effaf2}
 .sp-calendar .sp-cal-day.today.selected{box-shadow:inset 0 0 0 3px #159a58,0 0 0 3px #f2c500}
 .sp-cal-slot[data-slot-jump]{cursor:pointer;touch-action:manipulation}
 .sp-cal-slot[data-slot-jump]:focus-visible{outline:2px solid #1457bd;outline-offset:1px}
 .sp-slot-highlight{outline:4px solid #f0bd00;outline-offset:3px;transition:outline-color .4s}
 
-/* 1.4.20: separate day and slot click targets */
+/* 1.4.21: separate day and slot click targets */
 .sp-calendar .sp-cal-day{display:flex;flex-direction:column;align-items:stretch;cursor:default}
 .sp-calendar .sp-cal-day .sp-day-pick{display:block;width:100%;border:0;background:transparent;color:inherit;font:inherit;font-weight:900;text-align:left;padding:3px 4px;min-height:28px;cursor:pointer}
 .sp-calendar .sp-cal-day .sp-cal-lines{display:flex;flex-direction:column;gap:3px;min-width:0}
 .sp-calendar .sp-cal-day .sp-cal-slot{display:block;width:100%;box-sizing:border-box;text-align:left;border:0;border-radius:5px;padding:3px 4px;line-height:1.25;min-height:19px;cursor:pointer;font-family:inherit;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sp-calendar .sp-cal-day .sp-cal-slot:focus-visible,.sp-calendar .sp-cal-day .sp-day-pick:focus-visible{outline:2px solid #1457bd;outline-offset:1px}
 
-/* 1.4.20: high contrast calendar status, readable slot chips */
+/* 1.4.21: high contrast calendar status, readable slot chips */
 .sp-calendar .sp-cal-day{background:#fff;border:1px solid #c9d3cc;border-radius:13px;min-width:0}
 .sp-calendar .sp-cal-day .sp-cal-slot{font-size:clamp(9px,2.4vw,12px);font-weight:850;letter-spacing:0;min-height:24px;padding:5px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid transparent}
 .sp-calendar .sp-cal-day .sp-cal-slot.sp-cal-free{background:#c5eed0;color:#064923;border-color:#9cdbac}
