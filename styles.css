@@ -40,3 +40,14 @@
 
 /* 1.4.8: kompakte Unterreiter */
 .sp-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.sp-tabs button{min-width:0;padding:9px 5px;font-size:.91rem}.sp-day-title{background:#075c2b;color:#fff;border-radius:9px;padding:8px;margin:14px 0 7px;font-size:1rem}
+
+/* 1.4.9: verbindliche Statusfarben in beiden Spieleansichten */
+.sp-status-requested{border-left:7px solid #e89b19!important;background:#fff8e9!important}
+.sp-status-approved{border-left:7px solid #2378d4!important;background:#eef6ff!important}
+.sp-status-dfbnet{border-left:7px solid #16853f!important;background:#eaf7ee!important}
+.sp-status-rejected{border-left:7px solid #d63838!important;background:#fff0f0!important}
+.sp-status-official{border-left:7px solid #16853f!important}
+.sp-status-requested .game-meta strong,.sp-status-requested.sp-game strong{color:#9a6000}
+.sp-status-approved .game-meta strong,.sp-status-approved.sp-game strong{color:#1455a0}
+.sp-status-dfbnet .game-meta strong,.sp-status-dfbnet.sp-game strong{color:#075c2b}
+.sp-status-rejected .game-meta strong,.sp-status-rejected.sp-game strong{color:#a92020}
