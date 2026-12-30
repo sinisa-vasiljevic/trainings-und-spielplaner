@@ -1,12 +1,17 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail,deleteUser} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js';
-import {getFirestore,collection,doc,getDoc,getDocs,onSnapshot,setDoc,addDoc,updateDoc,deleteDoc,deleteField,writeBatch,serverTimestamp,enableIndexedDbPersistence} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js';
+import {getFirestore,collection,doc,getDoc,getDocs,onSnapshot,setDoc,addDoc,updateDoc,deleteDoc,deleteField,writeBatch,serverTimestamp,runTransaction,enableIndexedDbPersistence} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js';
 const C=window.APP_CONFIG||{},MASTER=C.masterUid||'6qH3sJiqGQaCtO943YHaTZQe7ov2';
 const app=initializeApp(C.firebaseConfig||C.firebase),auth=getAuth(app),db=getFirestore(app),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],days=['','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
 let registrationInProgress=false,syncContext=null;
 enableIndexedDbPersistence(db).catch(e=>console.info('Firestore persistence:',e.code||e.message));
 const uiStyle=document.createElement('style');uiStyle.textContent=`.active-plan-name{display:block;margin-top:2px;padding:7px 10px;border-radius:10px;background:#e7f4ea;color:var(--green);text-align:center;font-weight:850}.loading-plan{min-height:150px;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border-radius:12px;color:var(--muted);font-weight:750;box-shadow:var(--shadow)}.loader{width:20px;height:20px;border:3px solid #d8e5dc;border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.plan-row{display:grid;grid-template-columns:124px minmax(0,1fr);align-items:start;gap:10px;padding:12px}.plan-row .master-info{min-width:0;padding-top:7px}.plan-row .master-info strong{display:block;overflow-wrap:anywhere}.plan-row .row-actions{display:grid;grid-template-columns:54px 54px minmax(108px,1fr);gap:7px;min-width:0}.plan-row .row-actions button{min-width:0;padding:9px 7px}.plan-row .activate-plan{grid-column:1/-1}.plan-row .copy-mini{grid-column:1/3}.plan-row .delete-mini{grid-column:3/4}.cancelled-card{background:#fff7f7}.cancelled-card .session-meta{color:#c40000;font-weight:900}.cancel-once{background:#fff2d9;color:#8a5200}.cancel-once.active{background:#e8f4ec;color:#075c2b}@media(max-width:480px){.plan-row{grid-template-columns:112px minmax(0,1fr);gap:8px}.plan-row .row-actions{grid-template-columns:48px 48px minmax(100px,1fr);gap:6px}.plan-row .row-actions button{font-size:.82rem;padding:9px 5px}}`;document.head.appendChild(uiStyle);
-const CACHE='trainingsplan.data.v2', savedEditingPlan=localStorage.getItem('trainingsplan.editingPlan')||'';
+const NOTIFY_REF=doc(db,'spielplaner_test_settings','notifications');
+  let noticeUnsub=null,noticePending={};
+  function updateNoticeBadge(){const badge=document.querySelector('#spieleNoticeBadge');if(!badge)return;const count=Object.keys(noticePending).length;badge.classList.toggle('hidden',count===0);badge.setAttribute('aria-label',count?'Neue Testspielanfragen vorhanden':'Keine neuen Testspielanfragen');}
+  function subscribeNotices(){noticeUnsub?.();noticeUnsub=onSnapshot(NOTIFY_REF,s=>{noticePending=s.data()?.pending||{};updateNoticeBadge()},e=>{console.warn('Benachrichtigungen:',e);noticePending={};updateNoticeBadge()})}
+  async function acknowledgeNotices(){if(!state.master||!state.user)return;try{await runTransaction(db,async tx=>{const snap=await tx.get(NOTIFY_REF);if(!snap.exists()||!Object.keys(snap.data()?.pending||{}).length)return;tx.set(NOTIFY_REF,{pending:{},acknowledgedAt:serverTimestamp(),acknowledgedBy:state.user.uid},{merge:true})})}catch(e){console.warn('Benachrichtigungen konnten nicht bestätigt werden:',e);msg('Neue Anfragen konnten nicht als gesehen markiert werden.')}}
+  const CACHE='trainingsplan.data.v2', savedEditingPlan=localStorage.getItem('trainingsplan.editingPlan')||'';
 const blank={activePlan:'plan1',plans:[],sessions:[],teams:[],pitches:[],sides:[],cabins:[]};
 function readCache(){try{return {...blank,...JSON.parse(localStorage.getItem(CACHE)||'{}')}}catch{return {...blank}}}
 const cached=readCache();
@@ -88,7 +93,7 @@ async function deleteMasterItem(k,id){const cfg={teams:{label:'Team',field:'team
 async function moveItem(k,id,dir){const a=[...state[k]].sort(sort),i=a.findIndex(x=>x.id===id),j=i+Number(dir);if(i<0||j<0||j>=a.length)return;const b=writeBatch(db);b.update(doc(db,k,a[i].id),{sortOrder:j+1,updatedAt:serverTimestamp()});b.update(doc(db,k,a[j].id),{sortOrder:i+1,updatedAt:serverTimestamp()});await b.commit()}
 async function copyPlan(id){const source=state.plans.find(x=>x.id===id);if(!source)return;const name=prompt('Name für die Plankopie:',`${source.name} – Kopie`)?.trim();if(!name)return;const target=doc(collection(db,'plans')),a=[...state.plans].sort(sort),b=writeBatch(db);b.set(target,{name,active:true,sortOrder:a.length+1,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});for(const s of state.sessions.filter(x=>x.planId===id)){const copy={...s,planId:target.id,createdAt:serverTimestamp(),updatedAt:serverTimestamp(),updatedBy:state.user.uid};delete copy.id;b.set(doc(collection(db,'sessions')),copy)}await b.commit();msg('Trainingsplan kopiert.')}
 async function deletePlan(id){if(state.planSwitches.some(x=>x.planId===id&&x.status==='pending'))return msg('Plan ist für einen automatischen Wechsel vorgemerkt. Bitte zuerst den Termin löschen.');if(state.plans.length<=1)return msg('Mindestens ein Trainingsplan muss bestehen bleiben.');const p=ent(state.plans,id);if(!confirm(`Plan „${p.name}“ und alle darin gespeicherten Trainings wirklich löschen?`))return;const remaining=state.plans.filter(x=>x.id!==id).sort(sort),next=remaining[0]?.id||'',b=writeBatch(db);for(const s of state.sessions.filter(x=>x.planId===id))b.delete(doc(db,'sessions',s.id));b.delete(doc(db,'plans',id));if(state.activePlan===id)b.set(doc(db,'settings','global'),{activePlan:next,updatedAt:serverTimestamp()},{merge:true});if(state.editingPlan===id)state.editingPlan=next;await b.commit();msg('Trainingsplan gelöscht.')}
-function page(p){state.page=p;$$('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('.toolbar').classList.toggle('hidden',p!=='schedule');$('#weekView').classList.toggle('hidden',p!=='schedule'||state.view!=='week');$('#dayView').classList.toggle('hidden',p!=='schedule'||state.view!=='day');$('#gamesView').classList.toggle('hidden',p!=='games');$('#whatsappView').classList.toggle('hidden',p!=='whatsapp');$('#adminView').classList.toggle('hidden',p!=='admin');if(p==='games'){}}
+function page(p){state.page=p;$$('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('.toolbar').classList.toggle('hidden',p!=='schedule');$('#weekView').classList.toggle('hidden',p!=='schedule'||state.view!=='week');$('#dayView').classList.toggle('hidden',p!=='schedule'||state.view!=='day');$('#gamesView').classList.toggle('hidden',p!=='games');$('#whatsappView').classList.toggle('hidden',p!=='whatsapp');$('#adminView').classList.toggle('hidden',p!=='admin');}
 $('#loginForm').onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,$('#loginEmail').value.trim().toLowerCase(),$('#loginPassword').value)}catch{msg('Anmeldung fehlgeschlagen.')}};$('#registerBtn').onclick=()=>$('#registerDialog').showModal();
 $('#registerForm').onsubmit=async e=>{
   e.preventDefault();
@@ -110,7 +115,7 @@ $('#registerForm').onsubmit=async e=>{
     registrationInProgress=false;
     state.user=cred.user;state.master=cred.user.uid===MASTER;
     $('#registerDialog').close();$('#registerForm').reset();
-    await seedData();subscribe();show();msg('Konto wurde erfolgreich eingerichtet.');
+    await seedData();subscribe();subscribeNotices();show();msg('Konto wurde erfolgreich eingerichtet.');
   }catch(error){
     registrationInProgress=false;
     if(cred?.user){try{await deleteUser(cred.user)}catch(rollbackError){console.error('Unvollständiges Konto konnte nicht entfernt werden:',rollbackError)}}
@@ -130,16 +135,16 @@ $('#registerForm').onsubmit=async e=>{
 };
 $('#inviteForm').onsubmit=async e=>{e.preventDefault();const submit=e.submitter||$('#inviteForm button[type="submit"]');if(submit?.disabled)return;const oldText=submit?.textContent||'';if(submit){submit.disabled=true;submit.textContent='Speichert …'}try{const name=$('#inviteName').value.trim(),email=$('#inviteEmail').value.trim().toLowerCase(),code=Math.random().toString(36).slice(2,8).toUpperCase();await setDoc(doc(db,'invites',code),{name,email,active:true,used:false,createdAt:serverTimestamp(),createdBy:state.user.uid});$('#inviteDialog').close();$('#inviteForm').reset();try{await navigator.clipboard.writeText(code)}catch{}msg(`Einladung erstellt. Code: ${code}`)}catch(error){console.error(error);msg('Einladung konnte nicht erstellt werden.')}finally{if(submit){submit.disabled=false;submit.textContent=oldText}}};
 $('#resetBtn').onclick=async()=>{const e=$('#loginEmail').value.trim();if(!e)return msg('Bitte zuerst E-Mail eingeben.');try{await sendPasswordResetEmail(auth,e);msg('Reset-E-Mail wurde gesendet.')}catch{msg('Zurücksetzen nicht möglich.')}};
-$('#logoutBtn').onclick=()=>signOut(auth);$('#weekBtn').onclick=()=>{state.view='week';render()};$('#dayBtn').onclick=()=>{state.view='day';render()};$('#planSelect').onchange=e=>{if(state.master){state.editingPlan=e.target.value;localStorage.setItem('trainingsplan.editingPlan',state.editingPlan);render()}else e.target.value=state.activePlan};$('#editForm').onsubmit=e=>saveDialog(e,saveSession,'#editDialog','Training konnte nicht gespeichert werden.');$('#cancelSessionBtn').onclick=toggleCancellation;$('#deleteSessionBtn').onclick=async()=>{const id=$('#sessionId').value;if(id&&confirm('Training wirklich löschen?')){await deleteDoc(doc(db,'sessions',id));$('#editDialog').close()}};$('#masterDataForm').onsubmit=e=>saveDialog(e,saveMaster,'#masterDataDialog','Eintrag konnte nicht gespeichert werden.');$('#syncForm').onsubmit=e=>{e.preventDefault();applySyncSelection()};$('#syncSkip').onclick=()=>{$('#syncDialog').close();syncContext=null;msg('Training bleibt nur in diesem Plan.')};$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());$$('.bottom-nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+$('#logoutBtn').onclick=()=>signOut(auth);$('#weekBtn').onclick=()=>{state.view='week';render()};$('#dayBtn').onclick=()=>{state.view='day';render()};$('#planSelect').onchange=e=>{if(state.master){state.editingPlan=e.target.value;localStorage.setItem('trainingsplan.editingPlan',state.editingPlan);render()}else e.target.value=state.activePlan};$('#editForm').onsubmit=e=>saveDialog(e,saveSession,'#editDialog','Training konnte nicht gespeichert werden.');$('#cancelSessionBtn').onclick=toggleCancellation;$('#deleteSessionBtn').onclick=async()=>{const id=$('#sessionId').value;if(id&&confirm('Training wirklich löschen?')){await deleteDoc(doc(db,'sessions',id));$('#editDialog').close()}};$('#masterDataForm').onsubmit=e=>saveDialog(e,saveMaster,'#masterDataDialog','Eintrag konnte nicht gespeichert werden.');$('#syncForm').onsubmit=e=>{e.preventDefault();applySyncSelection()};$('#syncSkip').onclick=()=>{$('#syncDialog').close();syncContext=null;msg('Training bleibt nur in diesem Plan.')};$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());$$('.bottom-nav button').forEach(b=>b.onclick=()=>{page(b.dataset.page);if(b.dataset.page==='games'&&state.master)acknowledgeNotices()});
 onAuthStateChanged(auth,async u=>{
   if(registrationInProgress)return;
-  stop();state.user=u;state.master=!!u&&u.uid===MASTER;
+  stop();noticeUnsub?.();noticeUnsub=null;noticePending={};updateNoticeBadge();state.user=u;state.master=!!u&&u.uid===MASTER;
   if(!u){$('#appView').classList.add('hidden');$('#loginView').classList.remove('hidden');return}
   if(!state.master){
     const p=await getDoc(doc(db,'users',u.uid));
     if(!p.exists()||p.data().active===false){msg('Dieser Zugang ist nicht freigeschaltet.');await signOut(auth);return}
   }
-  await seedData();subscribe();show();
+  await seedData();subscribe();subscribeNotices();show();
 });
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(console.error);
 // Kein 15-Sekunden-Polling: Firestore-Snapshots aktualisieren manuelle Wechsel sofort.
@@ -150,7 +155,7 @@ window.addEventListener('focus',()=>{refreshEffectivePlan();checkAppUpdate()});
 window.addEventListener('online',refreshEffectivePlan);
 
 // Versionspruefung ausschliesslich beim Start und bei Rueckkehr in den Vordergrund.
-const RUNNING_VERSION=window.APP_VERSION||'1.4.24';
+const RUNNING_VERSION=window.APP_VERSION||'1.4.25';
 let updateCheck=null,updateReloading=false;
 async function checkAppUpdate(){
  if(updateCheck||updateReloading||!navigator.onLine)return updateCheck;
