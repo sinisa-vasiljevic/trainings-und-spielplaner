@@ -1,6 +1,6 @@
 {
   "app": "Trainingsplaner",
-  "version": "1.4.29",
+  "version": "1.4.30",
   "buildDate": "2026-12-30",
-  "source": "1.4.28 + feste eindeutige Mannschaftsauswahl; Firestore-Regeln separat"
+  "source": "1.4.29 + Master/Admin-Absage und Slotfreigabe, Benutzerrechte in firestore.rules"
 }

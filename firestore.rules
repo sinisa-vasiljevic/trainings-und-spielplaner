@@ -1,43 +1,62 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
-    function signedIn() { return request.auth != null; }
-    function master() { return signedIn() && request.auth.uid == '6qH3sJiqGQaCtO943YHaTZQe7ov2'; }
-    function activeUser() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true; }
-    match /invites/{code} {
-      allow get: if true;
-      allow list, create, delete: if master();
-      allow update: if master() || (
-        signedIn()
-        && resource.data.active == true
-        && resource.data.used == false
-        && resource.data.email == request.auth.token.email
-        && request.resource.data.active == false
-        && request.resource.data.used == true
-        && request.resource.data.usedBy == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active','used','usedAt','usedBy'])
-      );
-    }
-    match /users/{uid} {
-      allow read: if master() || (signedIn() && request.auth.uid == uid);
-      allow create: if signedIn()
-        && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name','email','active','inviteCode','createdAt'])
-        && request.resource.data.active == true
-        && request.resource.data.email == request.auth.token.email
-        && exists(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode))
-        && get(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.active == true
-        && get(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.used == false
-        && get(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.email == request.auth.token.email;
-      allow update, delete: if master();
-      match /pushTokens/{tokenId} {
-        allow read: if master() || (signedIn() && request.auth.uid == uid);
-        allow create, update, delete: if signedIn() && request.auth.uid == uid;
-      }
-    }
-    match /{document=**} {
-      allow read: if master() || activeUser();
-      allow write: if master();
-    }
+ match /databases/{database}/documents {
+  function signedIn() { return request.auth != null; }
+  function master() { return signedIn() && request.auth.uid == '6qH3sJiqGQaCtO943YHaTZQe7ov2'; }
+  function activeUser() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true; }
+  function reviewer() { return master() || (activeUser() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role','') == 'admin'); }
+  match /invites/{code} {
+   allow get: if true;
+   allow list, create, delete: if master();
+   allow update: if master() || (signedIn() && resource.data.email == request.auth.token.email && resource.data.active == true && resource.data.used == false && request.resource.data.email == resource.data.email && request.resource.data.name == resource.data.name && request.resource.data.createdAt == resource.data.createdAt && request.resource.data.createdBy == resource.data.createdBy && request.resource.data.active == false && request.resource.data.used == true && request.resource.data.usedBy == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active','used','usedAt','usedBy']) && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)) && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.inviteCode == code && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.email == request.auth.token.email && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true);
   }
+  match /users/{uid} {
+   allow read: if master() || (signedIn() && request.auth.uid == uid);
+   allow create: if signedIn() && request.auth.uid == uid && request.resource.data.keys().hasOnly(['name','email','active','inviteCode','createdAt']) && request.resource.data.active == true && request.resource.data.email == request.auth.token.email && exists(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)) && get(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.active == true && get(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.used == false && get(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.email == request.auth.token.email && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.active == false && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.used == true && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.usedBy == request.auth.uid;
+   allow update, delete: if master();
+  }
+  match /spielplaner_games/{gameId} {
+   allow read, create, update, delete: if master() || activeUser();
+  }
+  match /spielplaner_settings/{docId} {
+   allow read: if master() || activeUser();
+   allow write: if master();
+  }
+  function newGames() { return request.resource.data.get('games',{}); }
+  function oldGames() { return resource.data.get('games',{}); }
+  function delta() { return newGames().diff(oldGames()); }
+  function validOwn(g,day) { return g is map && g.date == day && g.creatorUid == request.auth.uid && g.status == 'requested' && g.id is string && g.teamId is string && g.opponent is string && g.place in ['kunstrasen','rasen','extern'] && g.kickoff is string && g.referee is bool; }
+  function ownAdd(day) { let keys = newGames().keys(); return keys.size() == 1 && validOwn(newGames()[keys[0]],day); }
+  function ownUpdate(day) {
+   let added = delta().addedKeys().toList();
+   let changed = delta().changedKeys().toList();
+   let removed = delta().removedKeys().toList();
+   return (added.size() == 1 && changed.size() == 0 && removed.size() == 0 && validOwn(newGames()[added[0]],day))
+      || (changed.size() == 1 && added.size() == 0 && removed.size() == 0 && oldGames()[changed[0]].creatorUid == request.auth.uid && oldGames()[changed[0]].status in ['requested','rejected'] && validOwn(newGames()[changed[0]],day) && newGames()[changed[0]].id == oldGames()[changed[0]].id)
+      || (removed.size() == 1 && added.size() == 0 && changed.size() == 0 && oldGames()[removed[0]].creatorUid == request.auth.uid && oldGames()[removed[0]].status in ['requested','rejected']);
+  }
+  match /spielplaner_test_days/{day} {
+   allow read: if master() || activeUser();
+   allow create: if reviewer() || (activeUser() && ownAdd(day));
+   allow update: if reviewer() || (activeUser() && ownUpdate(day));
+   allow delete: if master();
+  }
+  function pending() { return request.resource.data.get('pending',{}); }
+  function oldPending() { return resource.data.get('pending',{}); }
+  function appendNotice() {
+   let d = pending().diff(oldPending());
+   let added = d.addedKeys().toList();
+   return added.size() == 1 && d.changedKeys().size() == 0 && d.removedKeys().size() == 0 && pending()[added[0]].createdBy == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pending','updatedAt']);
+  }
+  match /spielplaner_test_settings/{key} {
+   allow read: if master() || activeUser();
+   allow create: if reviewer() || (activeUser() && key == 'notifications' && request.resource.data.keys().hasOnly(['pending','updatedAt']) && pending().keys().size() == 1 && pending()[pending().keys()[0]].createdBy == request.auth.uid);
+   allow update: if reviewer() || (activeUser() && key == 'notifications' && appendNotice());
+   allow delete: if master();
+  }
+  match /{document=**} {
+   allow read: if master() || activeUser();
+   allow write: if master();
+  }
+ }
 }
